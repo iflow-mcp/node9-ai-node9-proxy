@@ -1,5 +1,5 @@
 {
-  "name": "@node9/proxy",
+  "name": "@iflow-mcp/node9-ai-proxy",
   "version": "1.11.3",
   "description": "The Sudo Command for AI Agents. Execution Security for Claude Code & MCP.",
   "main": "./dist/index.js",
@@ -13,7 +13,7 @@
     }
   },
   "bin": {
-    "node9": "./dist/cli.js"
+    "iflow-mcp-node9-ai-proxy": "./dist/cli.js"
   },
   "engines": {
     "node": ">=18"
@@ -62,7 +62,7 @@
     "test": "cross-env NODE9_TESTING=1 vitest --run",
     "test:coverage": "cross-env NODE9_TESTING=1 vitest --run --coverage",
     "test:watch": "cross-env NODE9_TESTING=1 vitest",
-    "preuninstall": "node9 uninstall || echo 'node9 uninstall failed — remove hooks manually from ~/.claude/settings.json'",
+    "preuninstall": "iflow-mcp-node9-ai-proxy uninstall || echo 'node9 uninstall failed — remove hooks manually from ~/.claude/settings.json'",
     "prepublishOnly": "npm run validate",
     "test:ui": "vitest --ui",
     "dev:tail": "node -e \"try{const d=JSON.parse(require('fs').readFileSync(require('os').homedir()+'/.node9/daemon.pid','utf8'));const pid=d.pid;if(Number.isInteger(pid)&&pid>0&&pid<4194304)process.kill(pid)}catch(e){if(e.code!=='ESRCH'&&e.code!=='ENOENT')process.stderr.write(e.message+'\\n')}\" && npm run build && node dist/cli.js tail"
